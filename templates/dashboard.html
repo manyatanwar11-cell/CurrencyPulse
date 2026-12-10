@@ -1,0 +1,370 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CurrencyPulse | Exchange Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">₵</div>
+
+            <div>
+                <h2>CurrencyPulse</h2>
+                <span>SMART CURRENCY TRACKER</span>
+            </div>
+        </div>
+
+        <div class="menu-label">MENU</div>
+
+        <nav class="navigation">
+            <a href="#overview" class="nav-link active">▦ Dashboard</a>
+            <a href="#rates" class="nav-link">↗ Exchange Rates</a>
+            <a href="#converter" class="nav-link">⇄ Converter</a>
+            <a href="#charts" class="nav-link">▥ Analytics</a>
+            <a href="#history" class="nav-link">◷ History</a>
+            <a href="#alerts" class="nav-link">♧ Alerts</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator"></div>
+            <span>CurrencyPulse API</span>
+            <span id="api-status">Checking...</span>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p>Monitor global currency exchange rates</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <span class="live-badge">
+                    <span class="live-dot"></span>
+                    Live Tracker
+                </span>
+
+                <div class="profile">CP</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW -->
+        <section id="overview">
+
+            <div class="welcome-section">
+
+                <div>
+                    <h2>Welcome to CurrencyPulse 👋</h2>
+                    <p>Track currencies. Understand markets. Make informed decisions.</p>
+                </div>
+
+                <button class="refresh-btn" id="refresh-btn">
+                    ↻ Refresh Rates
+                </button>
+
+            </div>
+
+
+            <!-- SUMMARY CARDS -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+                        <span>Base Currency</span>
+                        <span class="card-icon">💵</span>
+                    </div>
+
+                    <h2 id="base-display">USD</h2>
+                    <p>United States Dollar</p>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+                        <span>Tracked Currencies</span>
+                        <span class="card-icon">🌍</span>
+                    </div>
+
+                    <h2 id="currency-count">--</h2>
+                    <p>Available currencies</p>
+
+                </div>
+
+
+                <div class="summary-card">
+
+                    <div class="card-top">
+                        <span>Latest Update</span>
+                        <span class="card-icon">◷</span>
+                    </div>
+
+                    <h2 id="last-updated">--</h2>
+                    <p>Rate data date</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXCHANGE RATES -->
+        <section class="dashboard-section" id="rates">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Exchange Rates</h2>
+                    <p>Latest rates against your selected base currency</p>
+                </div>
+
+                <div class="base-selector">
+
+                    <label for="base-currency">Base:</label>
+
+                    <select id="base-currency">
+                        <option value="USD">USD</option>
+                        <option value="INR">INR</option>
+                        <option value="EUR">EUR</option>
+                        <option value="GBP">GBP</option>
+                        <option value="JPY">JPY</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <div id="rates-container" class="rates-grid">
+                <div class="loading">Loading exchange rates...</div>
+            </div>
+
+            <p class="data-note" id="rates-message">
+                Rates are retrieved from the Frankfurter API.
+            </p>
+
+        </section>
+
+
+        <!-- CURRENCY CONVERTER -->
+        <section class="dashboard-section" id="converter">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Currency Converter</h2>
+                    <p>Convert between supported currencies</p>
+                </div>
+
+            </div>
+
+
+            <div class="converter-card">
+
+                <div class="converter-fields">
+
+                    <div class="form-group">
+
+                        <label for="from-currency">From Currency</label>
+
+                        <select id="from-currency">
+                            <option value="USD">USD</option>
+                        </select>
+
+                    </div>
+
+
+                    <button
+                        class="swap-btn"
+                        id="swap-btn"
+                        type="button"
+                        title="Swap currencies"
+                    >
+                        ⇄
+                    </button>
+
+
+                    <div class="form-group">
+
+                        <label for="to-currency">To Currency</label>
+
+                        <select id="to-currency">
+                            <option value="INR">INR</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group amount-group">
+
+                    <label for="amount">Enter Amount</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        min="0"
+                        step="any"
+                        value="1"
+                        placeholder="Enter amount"
+                    >
+
+                </div>
+
+
+                <button class="convert-btn" id="convert-btn" type="button">
+                    Convert Currency →
+                </button>
+
+
+                <div class="conversion-result" id="conversion-result">
+                    <p>Your converted amount will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ANALYTICS -->
+        <section class="dashboard-section" id="charts">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Currency Analytics</h2>
+                    <p>Historical exchange-rate trends</p>
+                </div>
+
+
+                <select id="chart-currency">
+                    <option value="INR">USD / INR</option>
+                    <option value="EUR">USD / EUR</option>
+                </select>
+
+            </div>
+
+
+            <div class="chart-card">
+
+                <canvas id="exchange-chart"></canvas>
+
+                <p id="chart-message" class="data-note">
+                    Loading historical exchange rates...
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONVERSION HISTORY -->
+        <section class="dashboard-section" id="history">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Conversion History</h2>
+                    <p>Your previous currency conversions</p>
+                </div>
+
+            </div>
+
+
+            <div class="table-card">
+
+                <div class="table-responsive">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>From</th>
+                                <th>To</th>
+                                <th>Amount</th>
+                                <th>Converted Amount</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+
+                        <tbody id="history-body">
+
+                            <tr>
+                                <td colspan="5">Loading history...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRICE ALERTS -->
+        <section class="dashboard-section" id="alerts">
+
+            <div class="section-heading">
+
+                <div>
+                    <h2>Currency Alerts</h2>
+                    <p>Monitor your preferred exchange-rate levels</p>
+                </div>
+
+            </div>
+
+            <!-- JavaScript automatically creates the alert form here -->
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+
+            <p>© 2026 CurrencyPulse | Built with Django, Python & JavaScript</p>
+
+            <p>Exchange rate data powered by Frankfurter API</p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
