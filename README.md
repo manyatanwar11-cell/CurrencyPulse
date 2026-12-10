@@ -92,7 +92,6 @@ IIST
 
 ## 9. Conclusion
 CurrencyPulse provides a simple and interactive platform for tracking currency exchange rates and performing currency conversions. It combines backend API integration with an interactive frontend dashboard.
-## 10. Project Screenshots
 
 
 ## 10. Project Screenshots
