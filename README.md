@@ -98,7 +98,7 @@ CurrencyPulse provides a simple and interactive platform for tracking currency e
 ![CurrencyPulse Dashboard](dashboard.png)
 
 ### Currency Converter
-![Currency Converter](converter.png)
+![Currency Converter](https://raw.githubusercontent.com/manyatanwar11-cell/CurrencyPulse/main/converter.png)
 
 ### Currency Analytics
 ![Currency Analytics](analytics.png)
