@@ -94,11 +94,14 @@ IIST
 CurrencyPulse provides a simple and interactive platform for tracking currency exchange rates and performing currency conversions. It combines backend API integration with an interactive frontend dashboard.
 ## 10. Project Screenshots
 
+
+## 10. Project Screenshots
+
 ### Dashboard
-![CurrencyPulse Dashboard](dashboard.png)
+![CurrencyPulse Dashboard](https://raw.githubusercontent.com/manyatanwar11-cell/CurrencyPulse/main/dashboard.png)
 
 ### Currency Converter
-![Currency Converter](./converter.png)
+![Currency Converter](https://raw.githubusercontent.com/manyatanwar11-cell/CurrencyPulse/main/converter.png)
 
 ### Currency Analytics
-![Currency Analytics](analytics.png)
+![Currency Analytics](https://raw.githubusercontent.com/manyatanwar11-cell/CurrencyPulse/main/analytics.png)
